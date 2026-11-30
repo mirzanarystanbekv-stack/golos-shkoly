@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Учебный сервис школьных обращений. Подай обращение без регистрации и проверь ответ по коду.">
+<meta name="theme-color" content="#f6f4ed">
+<title>Голос школы — школьные обращения</title>
+<link rel="icon" type="image/png" href="/golos-shkoly.png">
+<link rel="preload" href="/kasip-onest-700.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/kasip-theme.js"></script>
+<link rel="stylesheet" href="/style.css?v=mobile-nav">
+<script src="/app.js?v=queue" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead"><div class="nav-wrap wrap">
+<a class="brand" href="/" aria-label="Голос школы — главная"><img src="/golos-shkoly.png" width="36" height="36" alt=""><span>Голос школы</span></a>
+<nav id="main-nav" aria-label="Основная навигация">
+  <a href="/" data-nav="/">Главная</a>
+  <a href="/status" data-nav="/status">Проверить ответ</a>
+  <a href="/help" data-nav="/help">Справка</a>
+</nav>
+<div class="nav-actions"><button class="kasip-theme-toggle" id="theme-toggle" type="button" aria-label="Включить тёмную тему" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg></button><a class="button login" href="/moderator" data-nav="/moderator">Кабинет<span class="login-icon" data-icon="shield"></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню"><span></span><span></span></button></div>
+</div></header>
+<main id="main">
+ <section id="home" hidden>
+<section class="school-hero" aria-labelledby="hero-title">
+ <div class="school-cover">
+  <img class="school-cover-photo" src="/reception.webp" width="1536" height="1024" fetchpriority="high" alt="">
+  <div class="wrap school-cover-inner">
+   <div class="school-cover-copy">
+    <h1 id="hero-title">Голос<br>школы</h1>
+    <p>Есть идея или что-то нужно исправить? Напиши в школьную приёмную.</p>
+    <div class="school-cover-actions">
+     <a class="button primary" href="#new-report"><span data-icon="send"></span>Подать обращение</a>
+     <a class="cover-link" href="/status">Проверить ответ</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+  <section class="wrap reception-layout" id="new-report" aria-labelledby="report-title">
+   <div class="section-title">
+    <h2 id="report-title">Новое обращение</h2>
+    <p>Расскажи, что произошло или что можно улучшить.</p>
+   </div>
+   <div class="reception-grid">
+    <div class="reception-form">
+     <form id="report-form">
+     <fieldset><legend>Категория</legend><div class="categories">
+      <label><input name="category" value="tech" type="radio" required><span><i data-icon="tech"></i>Техника</span></label>
+      <label><input name="category" value="room" type="radio"><span><i data-icon="room"></i>Кабинет</span></label>
+      <label><input name="category" value="food" type="radio"><span><i data-icon="food"></i>Столовая</span></label>
+      <label><input name="category" value="idea" type="radio"><span><i data-icon="idea"></i>Идея</span></label>
+      <label><input name="category" value="other" type="radio"><span><i data-icon="more"></i>Другое</span></label>
+     </div></fieldset>
+     <div class="field"><label for="message">Текст обращения</label><div class="textarea-wrap"><textarea name="message" id="message" rows="4" maxlength="1000" required placeholder="Например, проектор в кабинете 215 теряет сигнал."></textarea><span id="counter">0 / 1000</span></div></div>
+     <div class="field room-field"><label for="room">Кабинет <span>необязательно</span></label><input id="room" name="room" maxlength="30" placeholder="Например, 215"></div>
+     <p class="form-error" id="report-error" role="alert" hidden></p>
+      <div class="form-actions">
+       <button class="button primary" type="submit"><span data-icon="send"></span>Отправить и получить код</button>
+       <span class="private-note"><span data-icon="lock"></span>Без имени и регистрации</span>
+      </div>
+     </form>
+     <div class="success" id="report-success" hidden></div>
+    </div>
+    <aside class="reception-note" id="how" aria-labelledby="guide-title">
+     <span class="note-icon" data-icon="key"></span>
+     <h3 id="guide-title">Сохрани код</h3>
+     <p>Код появится после отправки. По нему можно узнать статус и прочитать ответ модератора.</p>
+     <a class="text-action" href="/status">Проверить ответ</a>
+     <div class="demo-note"><span data-icon="info"></span><p><strong>Учебная версия</strong>Описывай вымышленные ситуации без личных данных.</p></div>
+    </aside>
+   </div>
+  </section>
+ </section>
+ <section id="status-page" class="wrap inner-page" hidden>
+  <div class="page-head"><span class="section-icon" data-icon="search"></span><h1>Проверить ответ</h1><p>По коду можно увидеть статус и ответ модератора.</p></div>
+  <div class="content-grid lookup-layout">
+   <section class="panel report-panel lookup-panel">
+    <form id="status-form"><div class="field"><label for="tracking-code">Код обращения</label><input id="tracking-code" name="code" class="code-input" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="28" required></div>
+     <p id="status-error" class="form-error" role="alert" hidden></p>
+     <button class="button primary" type="submit"><span data-icon="search"></span>Найти обращение</button>
+    </form>
+    <div id="status-result" aria-live="polite"></div>
+   </section>
+   <aside class="guide-card lookup-example"><span class="note-icon" data-icon="message"></span><h2>Пример обращения</h2><p class="muted">У тестового обращения уже есть ответ модератора.</p><button id="example-code" type="button" class="button secondary"><span data-icon="key"></span>Открыть пример</button></aside>
+  </div>
+ </section>
+ <section id="moderator-page" class="wrap inner-page" hidden>
+  <div class="moderator-head">
+   <div class="page-head"><span class="section-icon" data-icon="shield"></span><h1>Кабинет модератора</h1><p>Школьные обращения и ответы ученикам.</p></div>
+   <button id="log-out" type="button" class="button secondary" hidden><span data-icon="logout"></span>Выйти</button>
+  </div>
+  <section class="panel report-panel login-panel" id="moderator-login" hidden>
+   <h2>Вход в кабинет</h2><p class="muted">Введи пароль, чтобы открыть очередь обращений.</p>
+   <form id="login-form"><div class="field"><label for="password">Пароль модератора</label><input type="password" id="password" name="password" required autocomplete="current-password" maxlength="200" placeholder="Введи пароль"></div><p id="login-error" class="form-error" role="alert" hidden></p><button type="submit" class="button primary"><span data-icon="lock"></span>Войти</button></form>
+  </section>
+  <p id="mod-load-error" class="form-error" role="alert" hidden></p>
+  <section id="moderator-board" hidden aria-label="Рабочая очередь">
+   <div class="board-filters" id="filters" role="group" aria-label="Фильтр по статусу"></div>
+   <p id="mod-notice" class="muted board-notice" role="status"></p>
+   <div class="board-grid">
+    <section class="panel board-list" aria-labelledby="queue-title">
+     <header class="board-panel-head">
+      <h2 id="queue-title">Очередь обращений</h2>
+      <div class="board-controls">
+       <div class="field"><label for="category-filter">Категория</label><select id="category-filter">
+        <option value="all">Все категории</option><option value="tech">Техника</option>
+        <option value="room">Кабинет</option><option value="food">Столовая</option>
+        <option value="idea">Идея</option><option value="other">Другое</option>
+       </select></div>
+       <button class="button secondary" id="refresh-queue" type="button">Обновить</button>
+      </div>
+     </header>
+     <div id="report-list"></div>
+     <div id="pagination"></div>
+    </section>
+    <section class="panel board-detail" id="report-detail" aria-label="Детали обращения"></section>
+   </div>
+  </section>
+ </section>
+ <section id="help-page" class="wrap inner-page" hidden>
+ <div class="page-head"><span class="section-icon" data-icon="info"></span><h1>Справка</h1><p>Как отправить обращение и получить ответ.</p></div>
+ <div class="help-layout">
+  <div class="panel help-questions">
+   <details open><summary>О чём можно написать?</summary><p>Расскажи о проблеме с техникой, кабинетом или столовой. Если хочешь предложить улучшение, выбери «Идея». Для остальных тем есть категория «Другое».</p></details>
+   <details><summary>Зачем нужен код?</summary><p>Сохрани код после отправки. В разделе «Проверить ответ» он откроет статус обращения и сообщение модератора.</p></details>
+   <details><summary>Что означают статусы?</summary><p>«Новое» — обращение получено. «В работе» — его рассматривают. «Решено» — работу завершили. При статусе «Отклонено» модератор указывает причину.</p></details>
+   <details><summary>Сколько обращений можно отправить?</summary><p>До трёх за час с одного браузера.</p></details>
+  </div>
+  <aside class="panel guide-card"><h2>Хочешь проверить сервис?</h2><p class="muted">Для этой учебной версии используй вымышленную ситуацию.</p><a class="button primary" href="/#new-report"><span data-icon="edit"></span>Открыть форму</a></aside>
+ </div>
+</section>
+<section id="not-found" class="wrap inner-page" hidden><div class="page-head"><h1>Страница не найдена</h1><a href="/" class="button primary">На главную</a></div></section>
+ <noscript><p class="wrap panel report-panel">Включи JavaScript для отправки и проверки обращений.</p></noscript>
+</main>
+<footer class="site-footer wrap"><div class="footer-bottom"><a class="brand" href="/" aria-label="Голос школы"><img src="/golos-shkoly.png" width="32" height="32" alt=""><span>Голос школы</span></a><span>Школьная приёмная</span><a class="back-top" href="#main">Наверх</a></div></footer>
+</body>
+</html>
